@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story ❤️</title>
+
+    <!-- Favicon หัวใจ -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Mitr:wght@200;300;400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- YouTube Player (hidden) -->
+    <div id="yt-wrap">
+        <div id="yt-player"></div>
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- ══ LOCK SCREEN ══ -->
+    <div id="lockScreen">
+        <div class="lock-inner">
+            <div class="lock-heart">❤</div>
+            <h1 class="lock-title">Our Story</h1>
+            <p class="lock-sub">ใส่วันที่เราเริ่มต้น <span class="lock-fmt">วว/ดด/ปปปป</span></p>
+            <input id="dateInput" type="tel" maxlength="8" placeholder="26072025" autocomplete="off">
+            <button id="unlockBtn" onclick="checkUnlock()">เปิดเรื่องราว</button>
+            <p id="errorMsg">ลองอีกครั้งนะคนดี 🥺</p>
+        </div>
+    </div>
+
+    <!-- ══ MAIN APP ══ -->
+    <div id="app" class="hidden">
+
+        <!-- Top Bar -->
+        <header id="topbar">
+            <div class="topbar-title">Our Story ❤️</div>
+            <div class="topbar-actions">
+                <button class="icon-btn" onclick="toggleMusic()" id="musicBtn" title="เพลง">♪</button>
+                <button class="icon-btn" onclick="toggleDark()" id="darkBtn" title="Dark mode">🌙</button>
+            </div>
+        </header>
+
+        <!-- ══ STORY PAGE ══ -->
+        <div id="storyPage" class="page active">
+            <div class="story-container">
+                <!-- Story pages will be generated here -->
+                <div class="story-page" data-page="0">
+                    <div class="story-content">
+                        <div class="story-image">
+                            <img src="https://images.unsplash.com/photo-1516589174184-c68526514ec0?auto=format&fit=crop&q=80&w=800"
+                                alt="Our beginning">
+                        </div>
+                        <div class="story-text">
+                            <h2 class="story-title">บทที่ 1: วันแรกของเรา</h2>
+                            <p class="story-date">26 กรกฎาคม 2568</p>
+                            <p class="story-desc">วันที่โลกเหวี่ยงเรามาเจอกัน...
+                                ตั้งแต่นั้นทุกอย่างก็ไม่เหมือนเดิมอีกต่อไป ทุกวันที่ได้เจอเธอคือวันที่พิเศษที่สุดในชีวิต
+                                ❤️</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Navigation -->
+            <div class="story-nav">
+                <button class="story-nav-btn prev" onclick="prevStory()" id="prevBtn">‹</button>
+                <div class="story-indicator" id="storyIndicator">
+                    <span class="dot active"></span>
+                </div>
+                <button class="story-nav-btn next" onclick="nextStory()" id="nextBtn">›</button>
+            </div>
+        </div>
+
+        <!-- ══ CALENDAR PAGE ══ -->
+        <div id="calendarPage" class="page">
+            <div class="page-header">
+                <h2 class="page-title">ปฏิทินความทรงจำ 📅</h2>
+            </div>
+            <div class="calendar-wrapper">
+                <div id="monthNav">
+                    <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+                    <div id="monthLabel" class="month-label"></div>
+                    <button class="nav-btn" onclick="changeMonth(1)">›</button>
+                </div>
+                <div id="calHead">
+                    <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
+                </div>
+                <div id="calGrid"></div>
+            </div>
+        </div>
+
+        <!-- ══ GAMES PAGE ══ -->
+        <div id="gamesPage" class="page">
+            <div class="page-header">
+                <h2 class="page-title">เกมสนุกๆ 🎮</h2>
+            </div>
+            <div class="games-grid">
+                <div class="game-card" onclick="openTruthOrDare()">
+                    <div class="game-icon">🎲</div>
+                    <h3 class="game-name">Truth or Dare</h3>
+                    <p class="game-desc">คำถามและความท้าทายสนุกๆ</p>
+                </div>
+                <div class="game-card coming-soon">
+                    <div class="game-icon">🎯</div>
+                    <h3 class="game-name">Memory Match</h3>
+                    <p class="game-desc">เร็วๆ นี้</p>
+                </div>
+                <div class="game-card coming-soon">
+                    <div class="game-icon">💑</div>
+                    <h3 class="game-name">Love Quiz</h3>
+                    <p class="game-desc">เร็วๆ นี้</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ STATS PAGE ══ -->
+        <div id="statsPage" class="page">
+            <div class="page-header">
+                <h2 class="page-title">สถิติของเรา 📊</h2>
+            </div>
+            <div class="stats-container">
+                <div class="stat-card big">
+                    <div class="stat-icon">❤️</div>
+                    <div class="stat-value" id="daysCount">000</div>
+                    <div class="stat-label">วันที่อยู่ด้วยกัน</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📸</div>
+                    <div class="stat-value" id="momentsCount">0</div>
+                    <div class="stat-label">ความทรงจำ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">😊</div>
+                    <div class="stat-value" id="moodsCount">0</div>
+                    <div class="stat-label">วันที่บันทึก Mood</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ LETTERS PAGE ══ -->
+        <div id="lettersPage" class="page">
+            <div class="page-header">
+                <h2 class="page-title">จดหมายรัก 💌</h2>
+            </div>
+            <div class="letters-container" id="lettersContainer">
+                <p class="empty-state">ยังไม่มีจดหมาย<br>เขียนถึงกันสักฉบับไหม? 💕</p>
+            </div>
+            <button class="fab-add" onclick="openLetterModal()">✍️</button>
+        </div>
+
+        <!-- ══ MUSIC PAGE ══ -->
+        <div id="musicPage" class="page">
+            <div class="page-header">
+                <h2 class="page-title">Playlist ของเรา 🎵</h2>
+            </div>
+            <div class="music-container">
+                <div class="now-playing">
+                    <div class="music-icon">🎵</div>
+                    <p class="music-title">เพลงที่เล่นอยู่</p>
+                    <p class="music-artist">คลิก ♪ ด้านบนเพื่อเปิดเพลง</p>
+                </div>
+                <div class="playlist">
+                    <p class="playlist-note">สามารถเพิ่มเพลงโปรดได้ใน script.js (YT_VIDEO_ID)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ GALLERY PAGE ══ -->
+        <div id="galleryPage" class="page">
+            <div class="page-header">
+                <h2 class="page-title">รูปภาพของเรา 📸</h2>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <p class="empty-state">รูปภาพจาก moments จะแสดงที่นี่ 💕</p>
+            </div>
+        </div>
+
+        <!-- ══ FLOATING MENU BUTTON ══ -->
+        <button class="fab-menu" onclick="toggleMenu()" id="fabMenu">
+            <span class="fab-icon">☰</span>
+        </button>
+
+        <!-- ══ MENU OVERLAY ══ -->
+        <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()">
+            <div class="menu-content" onclick="event.stopPropagation()">
+                <h3 class="menu-title">เลือกหน้า</h3>
+                <div class="menu-items">
+                    <button class="menu-item active" onclick="switchPage('story')">
+                        <span class="menu-icon">📖</span>
+                        <span class="menu-text">เรื่องราว</span>
+                    </button>
+                    <button class="menu-item" onclick="switchPage('calendar')">
+                        <span class="menu-icon">📅</span>
+                        <span class="menu-text">ปฏิทิน</span>
+                    </button>
+                    <button class="menu-item" onclick="switchPage('games')">
+                        <span class="menu-icon">🎮</span>
+                        <span class="menu-text">เกม</span>
+                    </button>
+                    <button class="menu-item" onclick="switchPage('stats')">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">สถิติ</span>
+                    </button>
+                    <button class="menu-item" onclick="switchPage('letters')">
+                        <span class="menu-icon">💌</span>
+                        <span class="menu-text">จดหมาย</span>
+                    </button>
+                    <button class="menu-item" onclick="switchPage('music')">
+                        <span class="menu-icon">🎵</span>
+                        <span class="menu-text">เพลง</span>
+                    </button>
+                    <button class="menu-item" onclick="switchPage('gallery')">
+                        <span class="menu-icon">📸</span>
+                        <span class="menu-text">Gallery</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══ TRUTH OR DARE MODAL ══ -->
+    <div id="todModal" class="modal-overlay" onclick="closeTruthOrDare()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeTruthOrDare()">✕</button>
+            <div class="modal-body">
+                <h2 class="tod-title">Truth or Dare 🎲</h2>
+                <div id="todStart" class="tod-start">
+                    <p class="tod-intro">เตรียมตัวให้พร้อม! เลือก Truth หรือ Dare
+                        แล้วมาดูกันว่าจะได้คำถามหรือความท้าทายอะไร 😊</p>
+                    <div class="tod-buttons">
+                        <button class="tod-btn truth-btn" onclick="drawCard('truth')">
+                            <span class="tod-btn-icon">💬</span>
+                            <span class="tod-btn-text">Truth</span>
+                        </button>
+                        <button class="tod-btn dare-btn" onclick="drawCard('dare')">
+                            <span class="tod-btn-icon">⚡</span>
+                            <span class="tod-btn-text">Dare</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="todCard" class="tod-card hidden">
+                    <div class="tod-card-type" id="todCardType"></div>
+                    <div class="tod-card-content" id="todCardContent"></div>
+                    <button class="tod-next-btn" onclick="nextRound()">เล่นต่อ ✨</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ LETTER MODAL ══ -->
+    <div id="letterModal" class="modal-overlay" onclick="closeLetterModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeLetterModal()">✕</button>
+            <div class="modal-body">
+                <h2 class="modal-title">เขียนจดหมาย 💌</h2>
+                <div class="form-field">
+                    <label>ถึง</label>
+                    <input type="text" id="letterTo" placeholder="ชื่อคนรัก">
+                </div>
+                <div class="form-field">
+                    <label>เนื้อหา</label>
+                    <textarea id="letterContent" placeholder="เขียนสิ่งที่อยากบอก..."></textarea>
+                </div>
+                <div class="form-field">
+                    <label>จาก</label>
+                    <input type="text" id="letterFrom" placeholder="ชื่อของคุณ">
+                </div>
+                <button class="btn-primary" onclick="saveLetter()">ส่งจดหมาย ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
