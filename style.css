@@ -1907,13 +1907,21 @@ body.dark .story-nav {
   }
 
   /* Floating Buttons - ให้กดง่ายขึ้น */
-  .fab-menu,
+  .fab-menu {
+    width: 56px;
+    height: 56px;
+    top: 70px; /* ย้ายขึ้นไปด้านบน ไม่ทับปุ่ม story-nav */
+    bottom: auto;
+    right: 16px;
+    font-size: 1.4rem;
+  }
+
   .fab-add {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     bottom: 20px;
-    right: 20px;
-    font-size: 1.5rem;
+    right: 16px;
+    font-size: 1.4rem;
   }
 
   /* Menu Overlay - ใช้งานง่ายขึ้น */
@@ -2103,11 +2111,21 @@ body.dark .story-nav {
     height: 38px;
   }
 
-  .fab-menu,
+  .fab-menu {
+    width: 52px;
+    height: 52px;
+    top: 68px; /* ย้ายขึ้นไปด้านบน */
+    bottom: auto;
+    right: 14px;
+    font-size: 1.3rem;
+  }
+
   .fab-add {
-    width: 54px;
-    height: 54px;
-    font-size: 1.4rem;
+    width: 52px;
+    height: 52px;
+    bottom: 18px;
+    right: 14px;
+    font-size: 1.3rem;
   }
 
   .menu-icon {
@@ -2174,10 +2192,13 @@ body.dark .story-nav {
     padding-bottom: max(10px, env(safe-area-inset-bottom));
   }
 
-  .fab-menu,
+  .fab-menu {
+    top: max(70px, calc(env(safe-area-inset-top) + 62px));
+  }
+
   .fab-add {
     bottom: max(20px, calc(env(safe-area-inset-bottom) + 8px));
-    right: max(20px, calc(env(safe-area-inset-right) + 8px));
+    right: max(16px, calc(env(safe-area-inset-right) + 8px));
   }
 
   .menu-content {
